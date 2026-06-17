@@ -1,0 +1,208 @@
+.homeSections {
+  width: 100%;
+  padding: 4px 0 56px;
+}
+
+.sectionBlock {
+  margin-top: 34px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0;
+  position: relative;
+}
+
+.sectionHeader::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+
+
+.sectionTitle {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.03em;
+  padding-left: 16px;
+}
+
+.emptyRail {
+  margin: 0;
+  padding: 8px 32px 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-right: 32px;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.railDragging {
+  cursor: grabbing;
+}
+
+.railDragging .card {
+  cursor: grabbing;
+}
+
+.card {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(140px, 11vw, 175px);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #111;
+  flex-shrink: 0;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cardImage {
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.cardInfo {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cardName {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardMeta {
+  width: fit-content;
+  color: rgba(255,255,255,0.85);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  line-height: 1.4;
+}
+
+.cardBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  color: #000;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  z-index: 2;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.05);
+  filter: brightness(0.75);
+}
+
+.card:hover .cardShade {
+  opacity: 1;
+}
+
+.card:hover .cardInfo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  padding: 0 32px 32px;
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footerBrand {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+@media (max-width: 768px) {
+  .homeSections { padding: 8px 0 42px; }
+  .sectionBlock { margin-top: 24px; padding-left: 14px; padding-right: 14px; }
+  .sectionTitle { font-size: 18px; }
+  .rail { gap: 10px; padding-right: 14px; }
+  .card { flex: 0 0 35vw; }
+  .cardName { font-size: 12px; }
+  .footer { padding: 0 14px 24px; }
+}
+
+@media (max-width: 480px) {
+  .sectionBlock { padding-left: 10px; padding-right: 10px; }
+  .rail { gap: 8px; padding-right: 10px; }
+  .card { flex: 0 0 40vw; }
+}

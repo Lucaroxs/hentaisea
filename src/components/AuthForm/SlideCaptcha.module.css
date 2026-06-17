@@ -1,0 +1,100 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 52px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.07) var(--fill, 0%),
+    rgba(255, 255, 255, 0.03) var(--fill, 0%)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.trackDone {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.labelDone {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.thumb:active {
+  cursor: grabbing;
+}
+
+.thumb svg {
+  width: 22px;
+  height: 22px;
+  color: #000;
+  display: block;
+  pointer-events: none;
+}
+
+.resetBtn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.resetBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.resetBtn svg {
+  width: 15px;
+  height: 15px;
+}

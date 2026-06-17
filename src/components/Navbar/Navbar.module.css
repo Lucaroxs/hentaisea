@@ -1,0 +1,468 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background: transparent;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.navLeft {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logoText {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.navCenter {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 520px;
+  padding: 0 24px;
+}
+
+.searchWrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 42px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  transition: all var(--transition-normal);
+  letter-spacing: 0.01em;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.searchInput:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.searchInput:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+.searchInput:focus ~ .searchIcon {
+  color: var(--text-secondary);
+}
+
+.searchBtnMobile {
+  display: none;
+}
+
+.navRight {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sessionSkeleton {
+  width: 120px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.btnLogin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.btnLogin:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btnRegister {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  background: #ffffff;
+  border-radius: 10px;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.btnRegister:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15);
+}
+
+.btnRegister:active {
+  transform: translateY(0);
+}
+
+.userMenu {
+  position: relative;
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 12px;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.userButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.userAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #333333, #1a1a1a);
+  border: 1.5px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.userButton:hover .userAvatar {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.userAvatarIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+}
+
+.userAvatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast);
+}
+
+.userChevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.97);
+  transition: all var(--transition-smooth);
+  z-index: 1001;
+}
+
+.dropdownOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.dropdownHeader {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+
+.dropdownName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.dropdownEmail {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dropdownItemIcon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 8px;
+}
+
+.dropdownItemDanger {
+  color: #ff4d4d;
+}
+
+.dropdownItemDanger:hover {
+  color: #ff6666;
+  background: rgba(255, 77, 77, 0.08);
+}
+
+.dropdownItemAccent {
+  color: #7dd3fc;
+}
+
+.dropdownItemAccent:hover {
+  color: #93c5fd;
+  background: rgba(125, 211, 252, 0.08);
+}
+
+.dropdownItemAdmin {
+  color: #a78bfa;
+}
+
+.dropdownItemAdmin:hover {
+  color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.08);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 12px;
+    height: 56px;
+    gap: 8px;
+  }
+
+  .navLeft {
+    flex: 0 0 auto;
+  }
+
+  .logoText {
+    font-size: 16px;
+  }
+
+  .navCenter {
+    flex: 1 1 auto;
+    padding: 0;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .searchInput {
+    height: 36px;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 0 54px 0 36px;
+  }
+
+  .searchBtnMobile {
+    display: block;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: #000000;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 10px;
+    height: 26px;
+    line-height: 26px;
+    transition: all var(--transition-fast);
+    z-index: 5;
+    letter-spacing: 0.02em;
+    user-select: none;
+  }
+
+  .searchBtnMobile:hover {
+    background: var(--accent-hover);
+  }
+
+  .searchBtnMobile:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .searchIcon {
+    left: 10px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .navRight {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .userName {
+    display: none;
+  }
+
+  .userButton {
+    padding: 4px;
+    gap: 0;
+  }
+
+  .userChevron {
+    display: none;
+  }
+
+  .btnLogin {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .btnLogin svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .btnLogin span {
+    display: none;
+  }
+
+  .btnRegister {
+    padding: 6px 12px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .btnRegister svg {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 0 8px;
+  }
+
+  .logoText {
+    font-size: 14px;
+  }
+
+  .searchInput {
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .btnRegister {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
